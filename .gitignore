@@ -1,0 +1,37 @@
+# Секреты и локальные конфиги
+.env
+.env.*
+*.pem
+*.key
+
+# Скомпилированные бинарные файлы Go
+/bin/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+netbox-go-client
+bootstrap
+import-core
+
+# Тестовые покрытия и кэш
+*.test
+*.out
+coverage.out
+
+# Рабочие данные импорта (если содержат внутренние IP и адреса)
+data/*.csv
+data/*.xlsx
+!data/.gitkeep
+
+# Системные файлы и IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
+bin/
+data/*.json
+data/*.txt
