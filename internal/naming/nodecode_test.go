@@ -12,18 +12,18 @@ func TestMakeNodeCode(t *testing.T) {
 		house  string
 		want   string
 	}{
-		{"авто", "Болдина", "29", "bldn29"},
-		{"авто: ул. отбрасывается", "ул. Болдина", "29", "bldn29"},
+		{"авто", "Болдина", "147", "bldn147"},
+		{"авто: ул. отбрасывается", "ул. Болдина", "147", "bldn147"},
 		{"override + суффикс: шоссе", "Калужское шоссе", "1", "klsh1"},
 		{"override + суффикс: проезд", "Ханинский проезд", "6", "hanpr6"},
 		{"override + суффикс: проспект", "проспект Ленина", "15", "lenpt15"},
 		{"override без суффикса: улица", "улица Ленина", "15", "len15"},
-		{"override + дом с буквой", "Кауля", "20б", "kaul20b"},
+		{"override + дом с буквой", "Кауля", "100б", "kaul100b"},
 		{"авто + суффикс: набережная", "Набережная реки", "5", "rknb5"},
 		{"авто + суффикс: площадь", "Площадь Победы", "1", "pbdpl1"},
 		{"короткое имя", "Я", "6", "y6"},
 		{"оба пусты (ЦОД)", "", "", ""},
-		{"нормализация: регистр + пробелы", "  БОЛДИНА  ", " 29 ", "bldn29"},
+		{"нормализация: регистр + пробелы", "  БОЛДИНА  ", " 147 ", "bldn147"},
 	}
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
@@ -98,8 +98,8 @@ func TestMakeSiteSlug(t *testing.T) {
 		house  string
 		want   string
 	}{
-		{"простой", "Болдина", "29", "boldina-29"},
-		{"тип улицы сохраняется", "Калужское шоссе", "1", "kaluzhskoe-shosse-1"},
+		{"простой", "Болдина", "147", "boldina-147"},
+		{"тип улицы сохраняется", "Калужское шоссе", "2", "kaluzhskoe-shosse-2"},
 		{"проспект сохраняется", "проспект Ленина", "15", "prospekt-lenina-15"},
 		{"override НЕ применяется", "Кауля", "20", "kaulya-20"},
 		{"оба пусты", "", "", ""},
@@ -145,12 +145,12 @@ func TestBuildHostname(t *testing.T) {
 		index  int
 		want   string
 	}{
-		{"обычное", "tul", "hanpr6", "agg", 1, "tul-hanpr6-agg01"},
-		{"номер 99", "tul", "bldn29", "agg", 99, "tul-bldn29-agg99"},
+		{"обычное", "kal", "hanpr6", "agg", 1, "kal-hanpr-agg01"},
+		{"номер 99", "kal", "bldn147", "agg", 99, "kal-bldn147-agg99"},
 		{"ЦОД без node (bras)", "tul", "", "bras", 1, "tul-bras01"},
-		{"ЦОД без node (br)", "tul", "", "br", 1, "tul-br01"},
-		{"регистр нормализуется", "TUL", "HANPR6", "AGG", 1, "tul-hanpr6-agg01"},
-		{"регион 4 буквы", "tula", "bldn29", "agg", 1, "tula-bldn29-agg01"},
+		{"ЦОД без node (br)", "kal", "", "br", 1, "kal-br01"},
+		{"регистр нормализуется", "KAL", "HANPR20", "AGG", 1, "kal-hanpr20-agg01"},
+		{"регион 4 буквы", "kalu", "bldn147", "agg", 1, "kalu-bldn147-agg01"},
 	}
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
@@ -174,14 +174,14 @@ func TestBuildHostname_Errors(t *testing.T) {
 		index        int
 		wantContains string
 	}{
-		{"пустой regionCode", "", "bldn29", "agg", 1, "regionCode is empty"},
-		{"regionCode невалидный", "tu", "bldn29", "agg", 1, "regionCode"},
-		{"пустой role", "tul", "bldn29", "", 1, "roleShortCode is empty"},
-		{"role не из списка", "tul", "bldn29", "len", 1, "roleShortCode"},
-		{"index=0", "tul", "bldn29", "agg", 0, "index=0"},
-		{"index=100", "tul", "bldn29", "agg", 100, "index=100"},
-		{"nodeCode короткий", "tul", "y6", "agg", 1, "nodeCode"},
-		{"nodeCode длинный", "tul", "abcdefghijklm", "agg", 1, "nodeCode"},
+		{"пустой regionCode", "", "bldn147", "agg", 1, "regionCode is empty"},
+		{"regionCode невалидный", "ka", "bldn147", "agg", 1, "regionCode"},
+		{"пустой role", "kal", "bldn29", "", 1, "roleShortCode is empty"},
+		{"role не из списка", "kal", "bldn147", "len", 1, "roleShortCode"},
+		{"index=0", "kal", "bldn147", "agg", 0, "index=0"},
+		{"index=100", "kal", "bldn147", "agg", 100, "index=100"},
+		{"nodeCode короткий", "kal", "y6", "agg", 1, "nodeCode"},
+		{"nodeCode длинный", "kal", "abcdefghijklm", "agg", 1, "nodeCode"},
 	}
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
@@ -202,13 +202,13 @@ func TestValidateHostname(t *testing.T) {
 		hostname string
 		want     bool
 	}{
-		{"валидное", "tul-bldn29-agg01", true},
-		{"валидное ЦОД", "tul-bras01", true},
-		{"регион 4 буквы", "tula-bldn29-agg01", true},
-		{"верхний регистр", "TUL-BLDN29-AGG01", false},
-		{"номер 00", "tul-bldn29-agg00", false},
-		{"неизвестная роль", "tul-bldn29-xyz01", false},
-		{"нет номера", "tul-bldn29-agg", false},
+		{"валидное", "kal-bldn147-agg01", true},
+		{"валидное ЦОД", "kal-bras01", true},
+		{"регион 4 буквы", "kal-bldn147-agg01", true},
+		{"верхний регистр", "KAL-BLDN147-AGG01", false},
+		{"номер 00", "kal-bldn147-agg00", false},
+		{"неизвестная роль", "kal-bldn147-xyz01", false},
+		{"нет номера", "kal-bldn147-agg", false},
 	}
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
@@ -223,13 +223,13 @@ func TestValidateHostname(t *testing.T) {
 func TestAllowedRoles_MatchRegex(t *testing.T) {
 	for _, role := range allowedRoles {
 		t.Run("роль/"+role, func(t *testing.T) {
-			hn := "tul-bldn29-" + role + "01"
+			hn := "kal-bldn147-" + role + "01"
 			if !ValidateHostname(hn) {
 				t.Errorf("роль %q есть в allowedRoles, но hostname %q не матчится", role, hn)
 			}
 		})
 	}
-	if ValidateHostname("tul-bldn29-xyz01") {
+	if ValidateHostname("kal-bldn147-xyz01") {
 		t.Error("неизвестная роль xyz прошла валидацию")
 	}
 }
