@@ -7,9 +7,9 @@
 //
 // Примеры:
 //
-//	tul-bldn29-len01   — устройство на ул. Болдина, 29, роль «Ленинградская», №1
-//	tul-hanpr6-agg12   — устройство на Ханинском проезде, 6, роль agg, №12
-//	tul-bras01         — Bras в ЦОД «Тула» (без привязки к адресу)
+//	kal-bldn55-len01   — устройство на ул. Болдина, 29, роль «Ленинградская», №1
+//	kal-hanpr55-agg12   — устройство на Ханинском проезде, 6, роль agg, №12
+//	kal-bras01         — Bras в ЦОД «XXX» (без привязки к адресу)
 //
 // Данные (словари, роли, regexp) — в data.go.
 // Генератор с пользовательскими исключениями — в generator.go.
@@ -44,8 +44,8 @@ func Transliterate(s string) string {
 //
 // Slug СОХРАНЯЕТ тип улицы (в отличие от NodeCode, где тип свёрнут в суффикс):
 //
-//	"Болдина", "29"              -> "boldina-29"
-//	"Калужское шоссе", "1"       -> "kaluzhskoe-shosse-1"
+//	"Болдина", "55"              -> "boldina-55"
+//	"Калужское шоссе", "55"       -> "kaluzhskoe-shosse-55"
 //	"ул. Ленина", "15"           -> "lenina-15"
 func MakeSiteSlug(street, house string) string {
 	words := strings.Fields(strings.ToLower(strings.TrimSpace(street)))
