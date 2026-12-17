@@ -1,0 +1,2 @@
+cli_hostname;region_slug;region_prefix;street;house;ip;device_type_slug;role_slug;platform_slug;protocol
+sw-core-01;tula;tul;Болдина;29;10.0.0.1;juniper-ex4600-40f;core-switch;junos;netconf

@@ -12,7 +12,7 @@
 *.so
 *.dylib
 netbox-go-client
-bootstrap
+/bootstrap
 import-core
 
 # Тестовые покрытия и кэш
@@ -35,3 +35,4 @@ Thumbs.db
 bin/
 data/*.json
 data/*.txt
+!data/example.csv
