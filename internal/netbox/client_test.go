@@ -33,8 +33,8 @@ func TestClient_BearerAuth(t *testing.T) {
 	client := NewClient(srv.URL, testToken, WithHTTPClient(srv.Client()))
 
 	site, created, err := client.EnsureSite(context.Background(), SiteRequest{
-		Name: "Болдина, 29",
-		Slug: "boldina-29",
+		Name: "Болдина, 55",
+		Slug: "boldina-55",
 	})
 	// EnsureSite после пустого GET попытается сделать POST (наш мок вернёт пустой список, этого достаточно для проверки GET-заголовка)
 	_ = site
@@ -71,7 +71,7 @@ func TestFetchAll_Pagination(t *testing.T) {
 			Count: 2,
 			Next:  nil,
 			Results: []SiteResponse{
-				{ID: 2, Name: "Кауля, 20б", Slug: "kaulya-20b"},
+				{ID: 2, Name: "Кауля, 50б", Slug: "kaulya-50b"},
 			},
 		}
 		_ = json.NewEncoder(w).Encode(resp)
@@ -88,7 +88,7 @@ func TestFetchAll_Pagination(t *testing.T) {
 	if len(sites) != 2 {
 		t.Fatalf("ожидалось 2 площадки со всех страниц, получено %d", len(sites))
 	}
-	if sites[0].Slug != "boldina-29" || sites[1].Slug != "kaulya-20b" {
+	if sites[0].Slug != "boldina-55" || sites[1].Slug != "kaulya-50b" {
 		t.Errorf("неверные данные после склейки страниц: %+v", sites)
 	}
 }
