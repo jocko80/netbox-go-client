@@ -40,7 +40,7 @@ func TestGenerator_NilAndEmptyExtra(t *testing.T) {
 		NewGenerator(nil),
 		NewGenerator(map[string]string{}),
 	} {
-		if got := gen.NodeCode("Болдина", "29"); got != "bldn29" {
+		if got := gen.NodeCode("Болдина", "55"); got != "bldn55" {
 			t.Errorf("got %q, want bldn29", got)
 		}
 	}
